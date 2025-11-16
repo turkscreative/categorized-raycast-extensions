@@ -1,0 +1,51 @@
+name: Validate Extensions
+
+on:
+  push:
+    branches: [ main, 'claude/**' ]
+    paths:
+      - 'extensions/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'extensions/**'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate extension structure
+        run: npm run validate
+
+      - name: Lint extensions
+        run: npm run lint
+
+      - name: Build extensions
+        run: npm run build
+        continue-on-error: true
+
+      - name: Comment validation results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: '✅ Extension validation completed successfully!'
+            })

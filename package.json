@@ -1,0 +1,32 @@
+{
+  "name": "@turkscreative/raycast-extensions",
+  "version": "1.0.0",
+  "description": "Personal Raycast extensions repository with automation and quick links",
+  "private": true,
+  "author": "turkscreative",
+  "license": "MIT",
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "publish": "ray publish",
+    "validate": "node scripts/validate-extensions.js",
+    "update-links": "node scripts/update-quick-links.js"
+  },
+  "devDependencies": {
+    "@raycast/api": "^1.71.0",
+    "@raycast/utils": "^1.14.0",
+    "@types/node": "^20.11.30",
+    "@types/react": "^18.2.67",
+    "typescript": "^5.4.2",
+    "eslint": "^8.57.0",
+    "prettier": "^3.2.5"
+  },
+  "dependencies": {
+    "react": "^18.2.0"
+  },
+  "workspaces": [
+    "extensions/*"
+  ]
+}

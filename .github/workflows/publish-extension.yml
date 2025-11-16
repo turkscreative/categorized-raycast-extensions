@@ -1,0 +1,38 @@
+name: Publish Extension
+
+on:
+  workflow_dispatch:
+    inputs:
+      extension_name:
+        description: 'Name of the extension to publish'
+        required: true
+        type: string
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate extension
+        run: |
+          cd extensions/${{ inputs.extension_name }}
+          npm run lint
+          npm run build
+
+      - name: Publish to Raycast Store
+        run: |
+          echo "Extension ${{ inputs.extension_name }} is ready for publishing"
+          echo "Please follow Raycast's official publishing guidelines:"
+          echo "https://developers.raycast.com/basics/publish-an-extension"

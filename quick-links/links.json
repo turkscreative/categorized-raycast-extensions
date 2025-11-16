@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2025-11-16",
+  "categories": [
+    {
+      "name": "Development",
+      "icon": "💻",
+      "links": [
+        {
+          "name": "GitHub Repository",
+          "url": "https://github.com/turkscreative/categorized-raycast-extensions",
+          "description": "This repository",
+          "keywords": ["github", "repo", "code"]
+        },
+        {
+          "name": "Raycast API Docs",
+          "url": "https://developers.raycast.com/api-reference",
+          "description": "Official Raycast API documentation",
+          "keywords": ["docs", "api", "raycast"]
+        },
+        {
+          "name": "TypeScript Docs",
+          "url": "https://www.typescriptlang.org/docs/",
+          "description": "TypeScript documentation",
+          "keywords": ["typescript", "ts", "docs"]
+        }
+      ]
+    },
+    {
+      "name": "Productivity",
+      "icon": "🚀",
+      "links": [
+        {
+          "name": "Raycast Store",
+          "url": "https://www.raycast.com/store",
+          "description": "Browse Raycast extensions",
+          "keywords": ["raycast", "store", "extensions"]
+        }
+      ]
+    },
+    {
+      "name": "Quick Access",
+      "icon": "⚡",
+      "links": [
+        {
+          "name": "Gmail",
+          "url": "https://mail.google.com",
+          "description": "Gmail inbox",
+          "keywords": ["email", "mail", "gmail"]
+        },
+        {
+          "name": "Calendar",
+          "url": "https://calendar.google.com",
+          "description": "Google Calendar",
+          "keywords": ["calendar", "schedule", "events"]
+        }
+      ]
+    }
+  ]
+}
